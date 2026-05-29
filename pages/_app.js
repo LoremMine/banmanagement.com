@@ -1,7 +1,9 @@
 import PropTypes from 'prop-types'
 import Head from 'next/head'
 import { DefaultSeo } from 'next-seo'
+import { NolixProtect } from 'components/nolix-protect'
 import '../styles/index.css'
+import '../styles/nolix-protect.css'
 
 function MyApp ({ Component, pageProps }) {
   return (
@@ -25,7 +27,9 @@ function MyApp ({ Component, pageProps }) {
         }}
         titleTemplate='%s | Ban Management'
       />
-      <Component {...pageProps} />
+      <NolixProtect>
+        <Component {...pageProps} />
+      </NolixProtect>
     </>
   )
 }
